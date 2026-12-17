@@ -46,8 +46,10 @@ public:
 	CameraFeedExtension(std::unique_ptr<extension::CameraFeed> impl);
 	~CameraFeedExtension();
 
-	bool set_format(int p_index, const Dictionary &p_parameters);
-	TypedArray<Dictionary> get_formats() const;
+	// Godot 4.8 asks an extension for its formats through these virtuals; binding plain set_format/get_formats
+	// collides with CameraFeed's own members there ("already has member") and the engine's answer is used instead.
+	bool _set_format(int32_t p_index, const Dictionary &p_parameters) override;
+	Array _get_formats() const override;
 
 	bool _activate_feed() override;
 	void _deactivate_feed() override;
